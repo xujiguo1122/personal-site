@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>打气工坊</title>
+<meta name="description" content="一个能上手玩的个人小站：先给轮胎打满气，再往下逛。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23e4572e' stroke-width='14'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%231d3557'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-gauge"><div class="loader-needle"></div></div>
+  <p>校准气压表…</p>
+</div>
+
+<header class="topbar">
+  <button id="logo" class="logo" type="button" aria-label="站点 logo">
+    <span class="logo-dot"></span><span id="site-name">打气工坊</span>
+  </button>
+  <nav class="topnav">
+    <a href="#about">关于我</a>
+    <a href="#projects">在做的事</a>
+    <a href="#corner">零碎角落</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ 首页：打气 ============ -->
+  <section class="hero" id="top">
+    <p class="tagline" id="tagline"></p>
+    <h1>先别自我介绍，<br>先把气打满。</h1>
+    <p class="hero-hint">按住打气泵的把手，上下拖。打到 <strong>100 PSI</strong>，轮胎就支棱起来了。</p>
+
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 380 400" role="img" aria-label="一台打气泵连着一个轮胎，拖动把手可以打气">
+        <!-- 地面 -->
+        <line x1="16" y1="356" x2="364" y2="356" class="ground"/>
+        <!-- 气管 -->
+        <path id="hose" d="M118 300 C 170 352, 226 352, 262 318" class="hose"/>
+        <!-- 轮胎 -->
+        <g id="tire">
+          <circle cx="292" cy="292" r="58" class="tire-outer"/>
+          <circle cx="292" cy="292" r="34" class="tire-inner"/>
+          <circle cx="292" cy="292" r="9" class="tire-hub"/>
+          <g class="spokes">
+            <line x1="292" y1="258" x2="292" y2="326"/>
+            <line x1="258" y1="292" x2="326" y2="292"/>
+            <line x1="268" y1="268" x2="316" y2="316"/>
+            <line x1="316" y1="268" x2="268" y2="316"/>
+          </g>
+        </g>
+        <text id="burst" x="292" y="288" class="burst" opacity="0">砰！</text>
+
+        <!-- 气压表 -->
+        <g id="gauge">
+          <circle cx="118" cy="238" r="40" class="gauge-face"/>
+          <path d="M92 262 A40 40 0 0 1 144 262" class="gauge-redzone"/>
+          <g id="needle">
+            <line x1="118" y1="238" x2="118" y2="206" class="needle"/>
+          </g>
+          <circle cx="118" cy="238" r="5" class="gauge-pin"/>
+          <text x="118" y="266" class="gauge-unit">PSI</text>
+        </g>
+
+        <!-- 泵身 -->
+        <rect x="98" y="176" width="40" height="168" rx="10" class="pump-body"/>
+        <rect x="84" y="336" width="68" height="14" rx="6" class="pump-base"/>
+        <rect x="112" y="120" width="12" height="66" class="pump-rod" id="rod"/>
+        <!-- 把手（可拖） -->
+        <g id="handle" tabindex="0" role="slider" aria-label="打气泵把手，上下拖动或按空格打气"
+           aria-valuemin="0" aria-valuemax="140" aria-valuenow="0">
+          <rect x="52" y="96" width="132" height="26" rx="13" class="handle-bar"/>
+          <circle cx="66" cy="109" r="6" class="handle-grip"/>
+          <circle cx="170" cy="109" r="6" class="handle-grip"/>
+        </g>
+      </svg>
+
+      <div class="readout" aria-live="polite">
+        <span class="psi"><span id="psi">0</span><small> PSI</small></span>
+        <span class="strokes">已打 <span id="strokes">0</span> 下</span>
+      </div>
+      <p class="status" id="status">轮胎瘪着呢，动手吧。</p>
+      <a class="scroll-hint" id="scroll-hint" href="#about">气满了，往下逛 ↓</a>
+    </div>
+  </section>
+
+  <!-- ============ 关于我 ============ -->
+  <section class="section reveal" id="about">
+    <h2><span class="sec-no">01</span> 关于我</h2>
+    <p class="about-text" id="about-text"></p>
+  </section>
+
+  <!-- ============ 在做的事 ============ -->
+  <section class="section reveal" id="projects">
+    <h2><span class="sec-no">02</span> 在做的事</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ============ 零碎角落 ============ -->
+  <section class="section reveal" id="corner">
+    <h2><span class="sec-no">03</span> 零碎角落</h2>
+    <div class="corner-grid">
+      <div class="corner-box">
+        <h3>常用工具</h3>
+        <ul id="tools"></ul>
+      </div>
+      <div class="corner-box">
+        <h3>最近在读</h3>
+        <ul id="books"></ul>
+      </div>
+      <div class="corner-box roast">
+        <h3>吐槽区</h3>
+        <ul id="roasts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p id="contact"></p>
+    <p class="foot-note">气打完了？<a href="#top">回到顶部再打一轮 ↑</a></p>
+  </footer>
+</main>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
