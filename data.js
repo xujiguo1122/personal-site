@@ -1,0 +1,188 @@
+// ============================================================
+// 气泵产品中心 · 数据源（唯一需要替换的文件）
+// ------------------------------------------------------------
+// 当前为【示例数据】：型号、参数、卖点均为典型值占位，
+// 上线前请按亚马逊 / 淘宝 / 京东详情页参数表逐项替换核对。
+// 替换方法：
+//   1. brand 改成公司品牌名；logoText 改成 Logo 文字占位。
+//   2. products 数组里每个对象 = 一个 SKU，字段一一对应详情页参数表；
+//      新增 SKU 复制一个对象改 id 即可，页面自动渲染。
+//   3. links.amazon / taobao / jd 填对应商品链接；没有的渠道留 ""，按钮自动隐藏。
+//   4. image 填实拍图/爆炸图 URL；留 "" 时显示内联 SVG 示意图占位。
+//   5. 不要填写未经核实的认证编号、保修承诺；notes 只写详情页已明示内容。
+// ============================================================
+window.PUMP_DATA = {
+  brand: "sysplus",
+  logoText: "SYSPLUS",
+  sampleNotice: "当前为示例数据，可按亚马逊 / 淘宝 / 京东详情页批量替换；参数以各渠道详情页与实物铭牌为准。",
+
+  categories: [
+    { id: "all", label: "全部" },
+    { id: "auto", label: "车载 / 户外" },
+    { id: "life", label: "充放气 / 生活" },
+    { id: "aqua", label: "水族 / 增氧" },
+    { id: "micro", label: "微型工业 / 抽气" },
+  ],
+
+  // specs 字段说明（对比表按此顺序渲染）：
+  // power 供电 | pressure 最大压力 | flow 流量 | noise 噪音 |
+  // runtime 连续工作 | port 接口/气嘴 | size 尺寸 | weight 重量 | protection 防护/温控
+  products: [
+    {
+      id: "car-dual",
+      model: "示例 A1",
+      name: "便携式车载双缸充气泵",
+      category: "auto",
+      scene: "汽车 / SUV / 摩托车轮胎补气，应急救援",
+      selling: "双缸大流量，轿车胎 0→2.5 bar 约数分钟；数显预设胎压自动停。",
+      tags: ["双缸", "数显", "预设自停"],
+      image: "",
+      specs: {
+        power: "DC 12V 车载点烟器 / 电瓶夹",
+        pressure: "150 PSI（10.3 bar / 1034 kPa）",
+        flow: "约 35 L/min",
+        noise: "≤ 75 dB（1 m）",
+        runtime: "连续 ≤ 15 min，建议间歇冷却",
+        port: "美式气嘴（Schrader），附英式/球针转接",
+        size: "约 240 × 160 × 90 mm",
+        weight: "约 1.8 kg",
+        protection: "过流保护、过热停机",
+      },
+      accessories: ["3 m 电源线", "充气软管", "球针 / 气针转接头", "收纳包"],
+      notes: ["大排量越野胎请分段充气并留意机身温度。", "启动前先接气嘴再通电，避免空转。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+    {
+      id: "bike-hp",
+      model: "示例 A2",
+      name: "骑行高压电动打气泵",
+      category: "auto",
+      scene: "公路车 / 山地车 / 电动车轮胎",
+      selling: "小体积高压输出，法式/美式气嘴快接，Type-C 充电随身带。",
+      tags: ["高压", "快充", "带数显"],
+      image: "",
+      specs: {
+        power: "内置锂电池，Type-C 充电",
+        pressure: "160 PSI（11 bar / 1100 kPa）",
+        flow: "约 12 L/min",
+        noise: "≤ 72 dB（1 m）",
+        runtime: "满电约充 6–8 条公路胎（示例）",
+        port: "法式（Presta）/ 美式两用快接头",
+        size: "约 130 × 60 × 45 mm",
+        weight: "约 320 g",
+        protection: "过热停机、低电量提示",
+      },
+      accessories: ["快接气嘴", "Type-C 充电线", "硅胶隔热套"],
+      notes: ["高压充气时泵头升温明显，握持隔热套。", "法式气嘴先拧松阀芯再套快接头。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+    {
+      id: "life-inflate",
+      model: "示例 B1",
+      name: "电动充放气泵（气球 / 泳池）",
+      category: "life",
+      scene: "气球、充气泳池、充气床、游泳圈",
+      selling: "低压大流量，充气快；反向抽气方便收纳压缩。",
+      tags: ["充放两用", "大流量"],
+      image: "",
+      specs: {
+        power: "AC 220V / 车载 12V（以详情页为准）",
+        pressure: "约 0.05 bar（低压型，不可充轮胎）",
+        flow: "约 450 L/min",
+        noise: "≤ 80 dB（1 m）",
+        runtime: "连续 ≤ 20 min",
+        port: "三段式大口径气嘴",
+        size: "约 180 × 130 × 110 mm",
+        weight: "约 0.9 kg",
+        protection: "过热停机",
+      },
+      accessories: ["S / M / L 三个气嘴", "电源线"],
+      notes: ["这是低压大流量泵，不能给轮胎打气。", "气球充气请用最小气嘴并间断点动。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+    {
+      id: "aqua-o2",
+      model: "示例 C1",
+      name: "鱼缸增氧泵（双孔静音）",
+      category: "aqua",
+      scene: "鱼缸 / 水族箱增氧、活鱼运输",
+      selling: "双孔独立出气，低噪运行，可调气量，断电续航款可选（以详情页为准）。",
+      tags: ["静音", "双孔", "可调气量"],
+      image: "",
+      specs: {
+        power: "AC 220V，约 3 W",
+        pressure: "约 15 kPa（出气压力）",
+        flow: "2 × 4 L/min",
+        noise: "≤ 38 dB（1 m）",
+        runtime: "可 24 h 连续运行",
+        port: "内径 4 mm 气管接口 × 2",
+        size: "约 140 × 80 × 60 mm",
+        weight: "约 450 g",
+        protection: "止回阀防倒灌（需另配/标配以详情页为准）",
+      },
+      accessories: ["气管", "气石", "止回阀", "调节阀"],
+      notes: ["泵体放置高于水面，或必须加止回阀防倒灌。", "气石堵塞会让噪音变大，定期清洗更换。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+    {
+      id: "micro-diaphragm",
+      model: "示例 D1",
+      name: "微型隔膜气泵（工业 / 设备配套）",
+      category: "micro",
+      scene: "医疗设备、气体采样、雾化、真空吸附配套",
+      selling: "体积小、免维护隔膜结构，正压/负压可选，支持 PWM 调速（以详情页为准）。",
+      tags: ["隔膜式", "免维护", "可调速"],
+      image: "",
+      specs: {
+        power: "DC 12V / 24V 可选",
+        pressure: "正压约 120 kPa；负压约 −60 kPa",
+        flow: "约 8 L/min（空载）",
+        noise: "≤ 55 dB（1 m）",
+        runtime: "可连续运行（额定工况内）",
+        port: "宝塔接头 Ø6 mm",
+        size: "约 90 × 45 × 60 mm",
+        weight: "约 280 g",
+        protection: "过流保护、堵转保护",
+      },
+      accessories: ["减震脚垫", "接线端子"],
+      notes: ["流量随背压升高而下降，选型请看实测曲线。", "抽腐蚀性气体前请确认隔膜材质兼容性。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+    {
+      id: "vacuum-dual",
+      model: "示例 D2",
+      name: "真空 / 抽气两用泵",
+      category: "micro",
+      scene: "真空收纳袋抽气、食品保鲜、充气产品抽气收纳",
+      selling: "一机两用：抽气压缩、充气展开，接口兼容常见真空袋阀口。",
+      tags: ["抽充两用", "无线可选"],
+      image: "",
+      specs: {
+        power: "内置锂电池 / USB 供电（以详情页为准）",
+        pressure: "负压约 −50 kPa；正压约 30 kPa",
+        flow: "约 15 L/min",
+        noise: "≤ 65 dB（1 m）",
+        runtime: "连续 ≤ 30 min",
+        port: "真空袋通用阀口 + 充气嘴",
+        size: "约 150 × 70 × 55 mm",
+        weight: "约 380 g",
+        protection: "过热停机、过充保护",
+      },
+      accessories: ["抽气嘴", "充气嘴", "充电线"],
+      notes: ["抽液体/粉末会损坏泵体，仅抽空气。", "真空袋漏气多为封口未压紧，先查封口再查泵。"],
+      links: { amazon: "", taobao: "", jd: "" },
+    },
+  ],
+
+  specLabels: {
+    power: "额定电压 / 电池",
+    pressure: "最大压力",
+    flow: "流量",
+    noise: "工作噪音",
+    runtime: "连续工作时长",
+    port: "接口 / 气嘴规格",
+    size: "尺寸",
+    weight: "重量",
+    protection: "防护 / 温控机制",
+  },
+};

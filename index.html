@@ -3,127 +3,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>打气工坊</title>
-<meta name="description" content="一个能上手玩的个人小站：先给轮胎打满气，再往下逛。">
+<title>sysplus 气泵产品中心与交互式使用指南</title>
+<meta name="description" content="全系列气泵选型、参数对比、安装与使用动画演示、故障排查。">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23e4572e' stroke-width='14'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%231d3557'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='34' fill='none' stroke='%231f6feb' stroke-width='10'/%3E%3Cpath d='M50 54 L68 34' stroke='%23f26d21' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<div id="loader" aria-hidden="true">
-  <div class="loader-gauge"><div class="loader-needle"></div></div>
-  <p>校准气压表…</p>
-</div>
-
 <header class="topbar">
-  <button id="logo" class="logo" type="button" aria-label="站点 logo">
-    <span class="logo-dot"></span><span id="site-name">打气工坊</span>
-  </button>
-  <nav class="topnav">
-    <a href="#about">关于我</a>
-    <a href="#projects">在做的事</a>
-    <a href="#corner">零碎角落</a>
+  <a class="brand" href="#top" aria-label="品牌首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="16" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 27 L33 17" stroke="#f26d21" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="27" r="3.5" fill="currentColor"/></svg>
+    </span>
+    <span><strong id="brand-name">【品牌名】</strong><small id="logo-text">PUMP</small></span>
+  </a>
+  <nav class="topnav" aria-label="快速跳转">
+    <a href="#catalog">产品矩阵</a>
+    <a href="#guides">安装动画</a>
+    <a href="#compare">参数对比</a>
+    <a href="#faq">故障排查</a>
   </nav>
 </header>
 
-<main>
-  <!-- ============ 首页：打气 ============ -->
-  <section class="hero" id="top">
-    <p class="tagline" id="tagline"></p>
-    <h1>先别自我介绍，<br>先把气打满。</h1>
-    <p class="hero-hint">按住打气泵的把手，上下拖。打到 <strong>100 PSI</strong>，轮胎就支棱起来了。</p>
+<div class="sample-banner" role="note">
+  <strong>示例数据</strong><span id="sample-notice"></span>
+</div>
 
-    <div class="scene" id="scene">
-      <svg viewBox="0 0 380 400" role="img" aria-label="一台打气泵连着一个轮胎，拖动把手可以打气">
-        <!-- 地面 -->
-        <line x1="16" y1="356" x2="364" y2="356" class="ground"/>
-        <!-- 气管 -->
-        <path id="hose" d="M118 300 C 170 352, 226 352, 262 318" class="hose"/>
-        <!-- 轮胎 -->
-        <g id="tire">
-          <circle cx="292" cy="292" r="58" class="tire-outer"/>
-          <circle cx="292" cy="292" r="34" class="tire-inner"/>
-          <circle cx="292" cy="292" r="9" class="tire-hub"/>
-          <g class="spokes">
-            <line x1="292" y1="258" x2="292" y2="326"/>
-            <line x1="258" y1="292" x2="326" y2="292"/>
-            <line x1="268" y1="268" x2="316" y2="316"/>
-            <line x1="316" y1="268" x2="268" y2="316"/>
-          </g>
-        </g>
-        <text id="burst" x="292" y="288" class="burst" opacity="0">砰！</text>
-
-        <!-- 气压表 -->
-        <g id="gauge">
-          <circle cx="118" cy="238" r="40" class="gauge-face"/>
-          <path d="M92 262 A40 40 0 0 1 144 262" class="gauge-redzone"/>
-          <g id="needle">
-            <line x1="118" y1="238" x2="118" y2="206" class="needle"/>
-          </g>
-          <circle cx="118" cy="238" r="5" class="gauge-pin"/>
-          <text x="118" y="266" class="gauge-unit">PSI</text>
-        </g>
-
-        <!-- 泵身 -->
-        <rect x="98" y="176" width="40" height="168" rx="10" class="pump-body"/>
-        <rect x="84" y="336" width="68" height="14" rx="6" class="pump-base"/>
-        <rect x="112" y="120" width="12" height="66" class="pump-rod" id="rod"/>
-        <!-- 把手（可拖） -->
-        <g id="handle" tabindex="0" role="slider" aria-label="打气泵把手，上下拖动或按空格打气"
-           aria-valuemin="0" aria-valuemax="140" aria-valuenow="0">
-          <rect x="52" y="96" width="132" height="26" rx="13" class="handle-bar"/>
-          <circle cx="66" cy="109" r="6" class="handle-grip"/>
-          <circle cx="170" cy="109" r="6" class="handle-grip"/>
-        </g>
-      </svg>
-
-      <div class="readout" aria-live="polite">
-        <span class="psi"><span id="psi">0</span><small> PSI</small></span>
-        <span class="strokes">已打 <span id="strokes">0</span> 下</span>
+<main id="top">
+  <!-- 快速选型 -->
+  <section class="hero">
+    <h1>气泵产品中心<br><span>先选对，再用对。</span></h1>
+    <p class="hero-sub">全系列气泵一页看清：按场景筛选、勾选并排对比参数、跟着动画一步步安装使用。工程术语都附通俗解释，非工程师也能看懂。</p>
+    <div class="search-row">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜场景或关键词：轮胎、气球、鱼缸、真空…" autocomplete="off">
+      </label>
+      <div class="quick-links">
+        <a href="#compare">参数对比</a><a href="#guides">安装动画</a><a href="#faq">故障排查</a>
       </div>
-      <p class="status" id="status">轮胎瘪着呢，动手吧。</p>
-      <a class="scroll-hint" id="scroll-hint" href="#about">气满了，往下逛 ↓</a>
+    </div>
+    <div class="pills" id="category-pills" role="tablist" aria-label="分类筛选"></div>
+    <p class="glossary">
+      小词典：
+      <span class="term" tabindex="0">PSI<i>胎压常用单位，1 bar ≈ 14.5 PSI，家用轿车胎约 32–36 PSI</i></span>
+      <span class="term" tabindex="0">kPa<i>压力单位，100 kPa = 1 bar</i></span>
+      <span class="term" tabindex="0">止回阀<i>只让气体单向通过的阀门，防止水/气倒灌回泵里</i></span>
+      <span class="term" tabindex="0">过流保护<i>电流异常过大时自动断电，保护电机和线路</i></span>
+    </p>
+  </section>
+
+  <!-- 产品矩阵 -->
+  <section class="section" id="catalog">
+    <div class="sec-head">
+      <h2>全系列气泵矩阵</h2>
+      <p id="catalog-count"></p>
+    </div>
+    <div class="grid" id="product-grid"></div>
+    <p class="empty" id="catalog-empty" hidden>没有匹配的产品，换个关键词或分类试试。</p>
+  </section>
+
+  <!-- 动画指南 -->
+  <section class="section" id="guides">
+    <div class="sec-head">
+      <h2>交互式安装与使用动画</h2>
+      <p>三段典型流程，支持播放、单步拆解，中英文提示可切换。</p>
+    </div>
+    <div class="guide-tabs" id="guide-tabs" role="tablist" aria-label="动画流程"></div>
+
+    <div class="guide-stage">
+      <div class="stage-svg">
+        <svg viewBox="0 0 560 340" role="img" aria-label="气泵安装使用动画示意图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#f26d21"/>
+            </marker>
+          </defs>
+          <line x1="24" y1="300" x2="536" y2="300" class="ground"/>
+          <!-- 泵体 -->
+          <g id="svg-pump">
+            <rect x="70" y="150" width="170" height="140" rx="18" class="pump-body"/>
+            <rect x="92" y="172" width="86" height="40" rx="8" class="pump-screen"/>
+            <text id="svg-readout" x="135" y="199" class="pump-readout">0.0 bar</text>
+            <circle id="svg-power" cx="205" cy="192" r="13" class="power-btn"/>
+            <path d="M205 184 v10" class="power-icon"/>
+            <rect x="92" y="232" width="126" height="10" rx="5" class="pump-slot"/>
+            <rect x="92" y="252" width="86" height="10" rx="5" class="pump-slot"/>
+            <text x="155" y="322" class="svg-label">气泵</text>
+          </g>
+          <!-- 压力表 -->
+          <g id="svg-gauge">
+            <circle cx="155" cy="96" r="42" class="gauge-face"/>
+            <path d="M126 122 A42 42 0 0 1 184 122" class="gauge-red"/>
+            <g id="svg-needle"><line x1="155" y1="96" x2="155" y2="64" class="needle"/></g>
+            <circle cx="155" cy="96" r="5" class="gauge-pin"/>
+            <text x="155" y="128" class="gauge-unit">bar</text>
+          </g>
+          <!-- 软管与气流 -->
+          <path id="svg-hose" d="M240 230 C 320 290, 380 290, 432 248" class="hose"/>
+          <path id="svg-flow" d="M240 230 C 320 290, 380 290, 432 248" class="flow" marker-end="url(#arrow)"/>
+          <!-- 气嘴与密封圈 -->
+          <g id="svg-nozzle">
+            <rect x="424" y="228" width="34" height="22" rx="5" class="nozzle"/>
+            <rect id="svg-seal" x="450" y="224" width="10" height="30" rx="4" class="seal"/>
+            <rect id="svg-lever" x="428" y="206" width="10" height="26" rx="5" class="lever"/>
+            <text x="441" y="322" class="svg-label">快接气嘴</text>
+          </g>
+          <!-- 轮胎 -->
+          <g id="svg-tire">
+            <circle cx="486" cy="238" r="52" class="tire-outer"/>
+            <circle cx="486" cy="238" r="27" class="tire-inner"/>
+            <circle cx="486" cy="238" r="8" class="tire-hub"/>
+            <text x="486" y="322" class="svg-label">轮胎</text>
+          </g>
+          <!-- 热浪 / 警告 -->
+          <g id="svg-heat" opacity="0">
+            <path d="M110 132 q6 -14 0 -28 M155 132 q6 -14 0 -28 M200 132 q6 -14 0 -28" class="heat"/>
+            <text x="155" y="52" class="heat-label">过热保护</text>
+          </g>
+          <g id="svg-check" opacity="0">
+            <circle cx="486" cy="150" r="24" class="check-circle"/>
+            <path d="M474 150 l9 9 l17 -19" class="check-mark"/>
+          </g>
+          <text id="svg-status" x="280" y="36" class="svg-status"></text>
+        </svg>
+      </div>
+      <div class="stage-side">
+        <p class="step-count" id="step-count"></p>
+        <h3 id="step-title"></h3>
+        <p id="step-desc"></p>
+        <div class="dots" id="step-dots" aria-hidden="true"></div>
+        <div class="controls">
+          <button type="button" id="btn-play" class="btn primary">▶ 播放</button>
+          <button type="button" id="btn-replay" class="btn">↺ 重播</button>
+          <button type="button" id="btn-prev" class="btn">← 上一步</button>
+          <button type="button" id="btn-next" class="btn">下一步 →</button>
+          <button type="button" id="btn-lang" class="btn ghost">EN</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 关于我 ============ -->
-  <section class="section reveal" id="about">
-    <h2><span class="sec-no">01</span> 关于我</h2>
-    <p class="about-text" id="about-text"></p>
-  </section>
-
-  <!-- ============ 在做的事 ============ -->
-  <section class="section reveal" id="projects">
-    <h2><span class="sec-no">02</span> 在做的事</h2>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <!-- ============ 零碎角落 ============ -->
-  <section class="section reveal" id="corner">
-    <h2><span class="sec-no">03</span> 零碎角落</h2>
-    <div class="corner-grid">
-      <div class="corner-box">
-        <h3>常用工具</h3>
-        <ul id="tools"></ul>
-      </div>
-      <div class="corner-box">
-        <h3>最近在读</h3>
-        <ul id="books"></ul>
-      </div>
-      <div class="corner-box roast">
-        <h3>吐槽区</h3>
-        <ul id="roasts"></ul>
-      </div>
+  <!-- 参数对比 -->
+  <section class="section" id="compare">
+    <div class="sec-head">
+      <h2>细节参数对比</h2>
+      <p>在产品卡片上勾选 2–4 款，这里并排对比。</p>
     </div>
+    <div class="compare-bar">
+      <span id="compare-hint">已选 0 款（选 2–4 款开始对比）</span>
+      <label class="switch"><input type="checkbox" id="diff-only"> 仅看差异项</label>
+      <button type="button" class="btn ghost" id="compare-clear">清空选择</button>
+    </div>
+    <div class="table-wrap" id="compare-wrap">
+      <p class="empty">还没有可对比的产品。回到上方卡片，勾选「加入对比」。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="sec-head">
+      <h2>买家避坑与故障排查</h2>
+      <p>先自查这五件高频问题，多数不用返修。</p>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
   </section>
 
   <footer class="footer">
-    <p id="contact"></p>
-    <p class="foot-note">气打完了？<a href="#top">回到顶部再打一轮 ↑</a></p>
+    <p>参数为示例占位，购买前请以亚马逊 / 淘宝 / 京东详情页参数表与实物铭牌为准；保修与认证信息以详情页明示内容为准，本页不作额外承诺。</p>
   </footer>
 </main>
 
-<script src="content.js"></script>
+<!-- 详情抽屉 -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭详情">✕</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
